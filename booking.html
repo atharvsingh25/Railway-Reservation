@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Ticket – RailOS</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="logo-icon">🚂</span>
+    <span class="logo-text">RAIL<span class="accent">OS</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html" class="active">Book Ticket</a></li>
+    <li><a href="scheduling.html">Scheduling</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-status">
+    <span class="status-dot"></span> SYSTEM ONLINE
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>Book a <span class="accent">Ticket</span></h1>
+  <p>Each booking is added as a process to the scheduling queue</p>
+</div>
+
+<!-- BOOKING FORM + QUEUE -->
+<div class="booking-layout">
+
+  <!-- LEFT: FORM -->
+  <div class="booking-form-card">
+    <h2 class="form-title"><span class="accent">01</span> Passenger Details</h2>
+    <div class="form-group">
+      <label>Passenger Name</label>
+      <input type="text" id="passengerName" placeholder="e.g. Arjun Mehta" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>From Station</label>
+        <select id="fromStation">
+          <option value="">Select</option>
+          <option>Mumbai CST</option>
+          <option>Delhi Junction</option>
+          <option>Ujjain Junction</option>
+          <option>Chennai Central</option>
+          <option>Kolkata Howrah</option>
+          <option>Bangalore City</option>
+          <option>Indore BG</option>
+          <option>Ahmedabad Junction</option>
+          <option>Pune Junction</option>
+          <option>Bhopal Junction</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>To Station</label>
+        <select id="toStation">
+          <option value="">Select</option>
+          <option>Mumbai CST</option>
+          <option>Delhi Junction</option>
+          <option>Ujjain Junction</option>
+          <option>Chennai Central</option>
+          <option>Kolkata Howrah</option>
+          <option>Bangalore City</option>
+          <option>Indore BG</option>
+          <option>Ahmedabad Junction</option>
+          <option>Pune Junction</option>
+          <option>Bhopal Junction</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Travel Date</label>
+        <input type="date" id="travelDate"/>
+      </div>
+      <div class="form-group">
+        <label>Ticket Class</label>
+        <select id="ticketClass">
+          <option value="1">1st AC (Priority 1)</option>
+          <option value="2">2nd AC (Priority 2)</option>
+          <option value="3">Sleeper (Priority 3)</option>
+          <option value="4">General (Priority 4)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Arrival Time (AT)</label>
+        <input type="number" id="arrivalTime" placeholder="e.g. 0" min="0" max="20"/>
+      </div>
+      <div class="form-group">
+        <label>Burst Time (BT)</label>
+        <input type="number" id="burstTime" placeholder="e.g. 5" min="1" max="20"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Scheduling Algorithm</label>
+      <select id="algoSelect">
+        <option value="fcfs">FCFS – First Come First Served</option>
+        <option value="sjf">SJF – Shortest Job First</option>
+        <option value="rr">Round Robin (Quantum = 2)</option>
+        <option value="priority">Priority Scheduling</option>
+      </select>
+    </div>
+    <button class="btn btn-primary full-width" onclick="addBooking()">➕ Add to Queue</button>
+    <div id="bookingMsg" class="booking-msg"></div>
+  </div>
+
+  <!-- RIGHT: QUEUE -->
+  <div class="queue-card">
+    <div class="queue-header">
+      <h2 class="form-title"><span class="accent">02</span> Process Queue</h2>
+      <button class="btn btn-outline small-btn" onclick="clearQueue()">Clear All</button>
+    </div>
+    <div class="queue-algo-badge" id="currentAlgoBadge">Algorithm: FCFS</div>
+    <div id="processQueue" class="process-queue">
+      <div class="empty-queue">No processes in queue yet.<br/>Add a booking to get started.</div>
+    </div>
+    <div class="queue-actions">
+      <button class="btn btn-primary" onclick="runScheduling()">▶ Run Scheduling</button>
+      <button class="btn btn-outline" onclick="window.location.href='scheduling.html'">📊 View Gantt Chart</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS TABLE -->
+<div class="results-section" id="resultsSection" style="display:none;">
+  <h2>Scheduling Results</h2>
+  <div class="results-algo-label" id="resultsAlgoLabel"></div>
+  <div class="table-wrap">
+    <table class="results-table" id="resultsTable">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Passenger</th>
+          <th>From → To</th>
+          <th>Class</th>
+          <th>AT</th>
+          <th>BT</th>
+          <th>CT</th>
+          <th>TAT</th>
+          <th>WT</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+  <div class="avg-times" id="avgTimes"></div>
+</div>
+
+<footer class="footer">
+  <p>🚂 <strong>RailOS</strong> — Operating System Project | Railway Reservation with CPU Scheduling</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

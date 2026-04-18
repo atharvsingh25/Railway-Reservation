@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – RailOS</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="logo-icon">🚂</span>
+    <span class="logo-text">RAIL<span class="accent">OS</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html">Book Ticket</a></li>
+    <li><a href="scheduling.html">Scheduling</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+  </ul>
+  <div class="nav-status">
+    <span class="status-dot"></span> SYSTEM ONLINE
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>System <span class="accent">Dashboard</span></h1>
+  <p>All bookings, process states, and scheduling history</p>
+</div>
+
+<!-- SUMMARY CARDS -->
+<div class="dashboard-summary">
+  <div class="summary-card">
+    <div class="summary-icon">🎫</div>
+    <div class="summary-num" id="dashTotal">0</div>
+    <div class="summary-label">Total Bookings</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon">✅</div>
+    <div class="summary-num" id="dashConfirmed">0</div>
+    <div class="summary-label">Confirmed</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon">⏳</div>
+    <div class="summary-num" id="dashPending">0</div>
+    <div class="summary-label">In Queue</div>
+  </div>
+  <div class="summary-card accent-card">
+    <div class="summary-icon">⚡</div>
+    <div class="summary-num" id="dashAvgWT">—</div>
+    <div class="summary-label">Avg Wait Time</div>
+  </div>
+</div>
+
+<!-- ALL BOOKINGS TABLE -->
+<div class="dashboard-section">
+  <div class="dash-section-header">
+    <h2>All Reservations</h2>
+    <button class="btn btn-outline small-btn" onclick="clearAllData()">🗑 Clear All</button>
+  </div>
+  <div id="noBookings" class="empty-state">
+    <p>🚆 No reservations yet.<br/><a href="booking.html">Book your first ticket →</a></p>
+  </div>
+  <div class="table-wrap" id="allBookingsWrap" style="display:none;">
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Passenger</th>
+          <th>Route</th>
+          <th>Class</th>
+          <th>Date</th>
+          <th>AT</th>
+          <th>BT</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="allBookingsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SCHEDULING HISTORY -->
+<div class="dashboard-section">
+  <h2>Scheduling History</h2>
+  <div id="noHistory" class="empty-state">
+    <p>No scheduling runs yet.<br/><a href="scheduling.html">Run a scheduling algorithm →</a></p>
+  </div>
+  <div id="historyList" class="history-list"></div>
+</div>
+
+<!-- PROCESS STATE DIAGRAM -->
+<section class="section dark-section">
+  <h2>Process State Diagram</h2>
+  <div class="process-states">
+    <div class="state-box new">NEW<br/><small>Booking Submitted</small></div>
+    <div class="state-arrow">→</div>
+    <div class="state-box ready">READY<br/><small>In Queue</small></div>
+    <div class="state-arrow">→</div>
+    <div class="state-box running">RUNNING<br/><small>Being Processed</small></div>
+    <div class="state-arrow">→</div>
+    <div class="state-box terminated">TERMINATED<br/><small>Ticket Confirmed</small></div>
+    <div class="state-arrow waiting-arrow">↕ (Waiting)</div>
+    <div class="state-box waiting">WAITING<br/><small>Seat Unavailable</small></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🚂 <strong>RailOS</strong> — Operating System Project | Railway Reservation with CPU Scheduling</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

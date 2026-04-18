@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scheduling – RailOS</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="logo-icon">🚂</span>
+    <span class="logo-text">RAIL<span class="accent">OS</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html">Book Ticket</a></li>
+    <li><a href="scheduling.html" class="active">Scheduling</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-status">
+    <span class="status-dot"></span> SYSTEM ONLINE
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>CPU <span class="accent">Scheduling</span></h1>
+  <p>Visualize all 4 algorithms with Gantt Charts and metrics</p>
+</div>
+
+<!-- ALGO SELECTOR -->
+<div class="algo-selector-bar">
+  <button class="algo-btn active" onclick="selectAlgo('fcfs', this)">FCFS</button>
+  <button class="algo-btn" onclick="selectAlgo('sjf', this)">SJF</button>
+  <button class="algo-btn" onclick="selectAlgo('rr', this)">Round Robin</button>
+  <button class="algo-btn" onclick="selectAlgo('priority', this)">Priority</button>
+</div>
+
+<!-- INPUT TABLE -->
+<div class="sched-container">
+  <div class="sched-input-card">
+    <div class="sched-input-header">
+      <h2>Process Input Table</h2>
+      <button class="btn btn-outline small-btn" onclick="addProcessRow()">+ Add Process</button>
+    </div>
+    <div class="table-wrap">
+      <table class="input-table" id="inputTable">
+        <thead>
+          <tr>
+            <th>PID</th>
+            <th>Process Name</th>
+            <th>Arrival Time</th>
+            <th>Burst Time</th>
+            <th>Priority</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="inputTableBody">
+          <!-- Rows added by JS -->
+        </tbody>
+      </table>
+    </div>
+    <div class="rr-quantum-row" id="rrQuantumRow" style="display:none;">
+      <label>Time Quantum (Q):</label>
+      <input type="number" id="quantumInput" value="2" min="1" max="10"/>
+    </div>
+    <button class="btn btn-primary full-width" onclick="runAlgorithm()">▶ Run Algorithm</button>
+  </div>
+
+  <!-- ALGO EXPLANATION -->
+  <div class="algo-explain-card" id="algoExplainCard">
+    <h3 id="algoExplainTitle">FCFS – First Come First Served</h3>
+    <p id="algoExplainText">Processes are executed in the order they arrive. The first process to arrive is the first to be executed. Simple and fair but can cause the convoy effect where short processes wait behind long ones.</p>
+    <div class="algo-props">
+      <div class="prop"><span>Type</span><strong id="algoPropType">Non-Preemptive</strong></div>
+      <div class="prop"><span>Starvation</span><strong id="algoPropStarve">No</strong></div>
+      <div class="prop"><span>Overhead</span><strong id="algoPropOverhead">Low</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- GANTT CHART -->
+<div class="gantt-section" id="ganttSection" style="display:none;">
+  <h2>Gantt Chart</h2>
+  <div class="gantt-chart" id="ganttChart"></div>
+  <div class="gantt-timeline" id="ganttTimeline"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="sched-results" id="schedResults" style="display:none;">
+  <h2>Results Table</h2>
+  <div class="table-wrap">
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Process Name</th>
+          <th>Arrival Time (AT)</th>
+          <th>Burst Time (BT)</th>
+          <th>Priority</th>
+          <th>Completion Time (CT)</th>
+          <th>Turnaround Time (TAT)</th>
+          <th>Waiting Time (WT)</th>
+        </tr>
+      </thead>
+      <tbody id="schedResultsBody"></tbody>
+    </table>
+  </div>
+  <div class="avg-times" id="schedAvgTimes"></div>
+</div>
+
+<!-- FORMULA SECTION -->
+<section class="section dark-section formula-section">
+  <h2>Formulas Used</h2>
+  <div class="formula-grid">
+    <div class="formula-card">
+      <div class="formula-label">Completion Time (CT)</div>
+      <div class="formula-expr">CT = Time when process finishes execution</div>
+    </div>
+    <div class="formula-card">
+      <div class="formula-label">Turnaround Time (TAT)</div>
+      <div class="formula-expr">TAT = CT − Arrival Time</div>
+    </div>
+    <div class="formula-card">
+      <div class="formula-label">Waiting Time (WT)</div>
+      <div class="formula-expr">WT = TAT − Burst Time</div>
+    </div>
+    <div class="formula-card">
+      <div class="formula-label">Avg TAT / Avg WT</div>
+      <div class="formula-expr">Σ(TAT or WT) ÷ Number of Processes</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🚂 <strong>RailOS</strong> — Operating System Project | Railway Reservation with CPU Scheduling</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="scheduling.js"></script>
+</body>
+</html>

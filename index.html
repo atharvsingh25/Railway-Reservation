@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RailOS – Railway Reservation System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="logo-icon">🚂</span>
+    <span class="logo-text">RAIL<span class="accent">OS</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="booking.html">Book Ticket</a></li>
+    <li><a href="scheduling.html">Scheduling</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-status">
+    <span class="status-dot"></span> SYSTEM ONLINE
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-tag">OPERATING SYSTEM PROJECT</p>
+    <h1 class="hero-title">RAIL<span class="accent">OS</span></h1>
+    <p class="hero-subtitle">A Railway Reservation System<br/></p>
+    <div class="hero-buttons">
+      <a href="booking.html" class="btn btn-primary">Book a Ticket</a>
+      <a href="scheduling.html" class="btn btn-outline">View Scheduling</a>
+    </div>
+  </div>
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      🚆 FCFS &nbsp;&nbsp;|&nbsp;&nbsp; SJF &nbsp;&nbsp;|&nbsp;&nbsp; ROUND ROBIN &nbsp;&nbsp;|&nbsp;&nbsp; PRIORITY SCHEDULING &nbsp;&nbsp;|&nbsp;&nbsp; PROCESS QUEUE &nbsp;&nbsp;|&nbsp;&nbsp; WAITING TIME &nbsp;&nbsp;|&nbsp;&nbsp; TURNAROUND TIME &nbsp;&nbsp;|&nbsp;&nbsp; CPU BURST &nbsp;&nbsp;|&nbsp;&nbsp; CONTEXT SWITCH &nbsp;&nbsp;|&nbsp;&nbsp; 🚆 FCFS &nbsp;&nbsp;|&nbsp;&nbsp; SJF &nbsp;&nbsp;|&nbsp;&nbsp; ROUND ROBIN &nbsp;&nbsp;|&nbsp;&nbsp; PRIORITY SCHEDULING &nbsp;&nbsp;|&nbsp;&nbsp;
+    </div>
+  </div>
+</header>
+
+<!-- ========== ALGORITHM CARDS ========== -->
+<section class="section">
+  <div class="section-header">
+    <h2>Scheduling Algorithms Used</h2>
+    <p>Each reservation request is treated as a <strong>process</strong> in the OS scheduling model</p>
+  </div>
+  <div class="cards-grid">
+    <div class="algo-card" data-algo="fcfs">
+      <div class="algo-num">01</div>
+      <h3>FCFS</h3>
+      <p class="algo-full">First Come First Served</p>
+      <p class="algo-desc">Reservations are processed in the exact order they are received. Simple, fair, and non-preemptive.</p>
+      <div class="algo-tag">Non-Preemptive</div>
+    </div>
+    <div class="algo-card" data-algo="sjf">
+      <div class="algo-num">02</div>
+      <h3>SJF</h3>
+      <p class="algo-full">Shortest Job First</p>
+      <p class="algo-desc">Shorter journeys (burst time) are processed first to minimize average waiting time across the queue.</p>
+      <div class="algo-tag">Non-Preemptive</div>
+    </div>
+    <div class="algo-card" data-algo="rr">
+      <div class="algo-num">03</div>
+      <h3>Round Robin</h3>
+      <p class="algo-full">Time-Quantum Based</p>
+      <p class="algo-desc">Each booking request gets a fixed time quantum (2 units). The CPU cycles through all processes equally.</p>
+      <div class="algo-tag accent-tag">Preemptive</div>
+    </div>
+    <div class="algo-card" data-algo="priority">
+      <div class="algo-num">04</div>
+      <h3>Priority</h3>
+      <p class="algo-full">Priority Scheduling</p>
+      <p class="algo-desc">First-class passengers get higher priority (lower number). Processes are ordered by ticket class.</p>
+      <div class="algo-tag accent-tag">Preemptive</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== OS CONCEPT MAP ========== -->
+<section class="section dark-section">
+  <div class="section-header">
+    <h2>OS Concept Mapping</h2>
+    <p>How railway components map to Operating System concepts</p>
+  </div>
+  <div class="mapping-table-wrap">
+    <table class="mapping-table">
+      <thead>
+        <tr>
+          <th>Railway Term</th>
+          <th>↔</th>
+          <th>OS Term</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Passenger Request</td><td>↔</td><td>Process</td><td>Each booking request is treated as a process</td></tr>
+        <tr><td>Booking Counter</td><td>↔</td><td>CPU</td><td>The resource that processes reservations</td></tr>
+        <tr><td>Waiting Queue</td><td>↔</td><td>Ready Queue</td><td>Requests waiting to be processed</td></tr>
+        <tr><td>Journey Duration</td><td>↔</td><td>Burst Time</td><td>Time needed to complete the booking</td></tr>
+        <tr><td>Request Arrival Time</td><td>↔</td><td>Arrival Time</td><td>When the passenger submitted the request</td></tr>
+        <tr><td>Ticket Class (1st/2nd)</td><td>↔</td><td>Priority</td><td>Higher class = higher scheduling priority</td></tr>
+        <tr><td>Seat Allocation</td><td>↔</td><td>Resource Allocation</td><td>Assigning a seat = allocating memory/resource</td></tr>
+        <tr><td>Confirmation Time</td><td>↔</td><td>Completion Time</td><td>When the booking process finishes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== STATS BAR ========== -->
+<section class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num" id="statTickets">0</span>
+    <span class="stat-label">Tickets Booked</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4</span>
+    <span class="stat-label">Algorithms</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="statTrains">12</span>
+    <span class="stat-label">Trains Available</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="statAvgWait">—</span>
+    <span class="stat-label">Avg Wait Time</span>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <p>🚂 <strong>RailOS</strong> — Operating System Project | Railway Reservation with CPU Scheduling</p>
+  <p class="footer-sub">Built using HTML · CSS · JavaScript &nbsp;|&nbsp; Algorithms: FCFS · SJF · Round Robin · Priority</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
